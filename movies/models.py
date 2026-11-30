@@ -1,13 +1,22 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+RATING_CHOICES = [
+    ('G', 'G'),
+    ('PG', 'PG'),
+    ('PG-13', 'PG-13'),
+    ('R', 'R'),
+    ('NC-17', 'NC-17'),
+]
 
 class Movie(models.Model):
     title = models.CharField(max_length=100)
     release_year = models.IntegerField()
     runtime = models.IntegerField()
     genres = models.CharField(max_length=100)
-    mpaa_rating = models.CharField(max_length=10)
+    mpaa_rating = models.CharField(max_length=10,
+    choices=RATING_CHOICES
+    )
     description = models.TextField()
 
     def __str__(self):
