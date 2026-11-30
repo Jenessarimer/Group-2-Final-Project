@@ -24,7 +24,7 @@ def register(request):
                 ]
             )
 
-            return redirect("login")
+            return redirect("/admin")
 
     else:
         form = UserRegistrationForm()
