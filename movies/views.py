@@ -54,6 +54,10 @@ def user_login(request):
 
         if user is not None:
             login(request, user)
+
+            if user.is_staff:
+                return redirect("/admin")
+
             return redirect("home")
 
         else:
