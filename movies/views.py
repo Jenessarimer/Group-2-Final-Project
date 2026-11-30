@@ -4,6 +4,8 @@ from django.contrib.auth.models import User
 from .forms import UserRegistrationForm
 from .models import UserProfile
 
+from django.contrib.auth import authenticate, login
+
 
 def register(request):
 
@@ -33,4 +35,32 @@ def register(request):
         request,
         "movies/register.html",
         {"form": form}
+    )
+
+def user_login(request):
+
+    message = ""
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect("/admin")
+
+        else:
+            message = "Invalid username or password."
+
+    return render(
+        request,
+        "movies/login.html",
+        {"message": message}
     )
