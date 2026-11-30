@@ -26,7 +26,7 @@ def register(request):
                 ]
             )
 
-            return redirect("/admin")
+            return redirect("login")
 
     else:
         form = UserRegistrationForm()
@@ -54,7 +54,7 @@ def user_login(request):
 
         if user is not None:
             login(request, user)
-            return redirect("/admin")
+            return redirect("home")
 
         else:
             message = "Invalid username or password."
