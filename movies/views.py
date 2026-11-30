@@ -64,3 +64,9 @@ def user_login(request):
         "movies/login.html",
         {"message": message}
     )
+
+def home(request):
+    return render(
+        request,
+        "movies/home.html"
+    )
