@@ -20,6 +20,11 @@ class UserProfile(models.Model):
         on_delete=models.CASCADE
     )
 
+    date_of_birth = models.DateField(
+        null=True,
+        blank=True
+    )
+
     favorite_movies = models.ManyToManyField(
         Movie,
         related_name="favorites",
