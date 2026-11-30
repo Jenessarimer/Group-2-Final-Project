@@ -7,6 +7,7 @@ class Movie(models.Model):
     release_year = models.IntegerField()
     runtime = models.IntegerField()
     genres = models.CharField(max_length=100)
+    mpaa_rating = models.CharField(max_length=10)
     description = models.TextField()
 
     def __str__(self):
